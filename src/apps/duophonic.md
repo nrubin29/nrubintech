@@ -19,19 +19,20 @@ colors:
 hero:
   sub: Pull a sleeve from the wooden crate, set the record on the platter, and drop the needle — or on iPhone Duo, fold your phone closed to play.
   foldable:
-    open:
-      src: /assets/apps/duophonic/screenshot-open.jpg
-      alt: Duophonic open on iPhone Duo showing the wooden record crate on the left and direct-drive turntable spinning Low Tide Hymns on teal vinyl on the right
-      label: Open
-      caption: Unfolded — pick a sleeve from the crate to load the platter.
-    closed:
-      src: /assets/apps/duophonic/screenshot-closed.jpg
-      alt: Duophonic closed on iPhone Duo cover display playing Low Tide Hymns on teal vinyl
-      label: Closed
-      caption: Folded shut — closing the phone drops the needle and starts playback.
-    gatefold:
-      turntableLabel: Turntable
-      gatefoldLabel: Gatefold
+    - id: turntable
+      label: Turntable
+      icon: disc
+      open:
+        src: /assets/apps/duophonic/screenshot-open.jpg
+        alt: Duophonic open on iPhone Duo showing the wooden record crate on the left and direct-drive turntable spinning Low Tide Hymns on teal vinyl on the right
+        caption: Unfolded — pick a sleeve from the crate to load the platter.
+      closed:
+        src: /assets/apps/duophonic/screenshot-closed.jpg
+        alt: Duophonic closed on iPhone Duo cover display playing Low Tide Hymns on teal vinyl
+        caption: Folded shut — closing the phone drops the needle and starts playback.
+    - id: gatefold
+      label: Gatefold
+      icon: book
       open:
         src: /assets/apps/duophonic/screenshot-open-gatefold.jpg
         alt: Duophonic open on iPhone Duo showing the two-page gatefold liner notes and tracklist for Low Tide Hymns

@@ -1,0 +1,8 @@
+{% set screenshots = app.data.hero.screenshots %}
+<div class="hero-screenshots{% if screenshots.length == 2 %} hero-screenshots-pair{% elif screenshots.length > 2 %} hero-screenshots-gallery{% endif %}">
+  {% for screenshot in screenshots %}
+  <div class="phone-frame">
+    <img src="{{ screenshot.src | url }}" alt="{{ screenshot.alt }}" />
+  </div>
+  {% endfor %}
+</div>

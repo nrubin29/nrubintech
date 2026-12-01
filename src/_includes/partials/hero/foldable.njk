@@ -1,0 +1,138 @@
+{% set views = app.data.hero.foldable %}
+
+{% macro viewIcon(name) %}
+  {% if name == "disc" %}
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="2.5" />
+  </svg>
+  {% elif name == "book" %}
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 1 2 17V5.5Z" />
+    <path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 0 22 17V5.5Z" />
+  </svg>
+  {% endif %}
+{% endmacro %}
+
+{% set hasCaptions = false %}
+{% for view in views %}
+  {% if view.open.caption or view.closed.caption %}
+    {% set hasCaptions = true %}
+  {% endif %}
+{% endfor %}
+
+<div class="duo-showcase">
+  <div class="duo-stage">
+    <div class="duo-device-frame" id="duo-device-frame" title="Click to fold or unfold">
+      {% for view in views %}
+      <img
+        src="{{ view.open.src | url }}"
+        alt="{{ view.open.alt }}"
+        class="duo-img duo-img-open{% if loop.first %} is-base-view is-active-view{% endif %}"
+        data-duo-view="{{ view.id or loop.index0 }}"
+        width="1280"
+        height="900"
+        fetchpriority="{{ 'high' if loop.first else 'low' }}"
+      />
+      {% endfor %}
+      {% for view in views %}
+      <img
+        src="{{ view.closed.src | url }}"
+        alt="{{ view.closed.alt }}"
+        class="duo-img duo-img-closed{% if loop.first %} is-active-view{% endif %}"
+        data-duo-view="{{ view.id or loop.index0 }}"
+        width="879"
+        height="1280"
+        fetchpriority="low"
+      />
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="duo-controls">
+    <fieldset class="duo-toggle duo-toggle-state">
+      <legend class="sr-only">iPhone Duo display state</legend>
+      <label class="duo-toggle-option is-selected">
+        <input type="radio" name="duo-state" value="open" class="duo-input duo-input-open" checked />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2.5" />
+          <line x1="12" y1="4" x2="12" y2="20" stroke-dasharray="2 2" />
+        </svg>
+        <span>Open</span>
+      </label>
+      <label class="duo-toggle-option">
+        <input type="radio" name="duo-state" value="closed" class="duo-input duo-input-closed" />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="3" width="12" height="18" rx="2.5" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+        <span>Closed</span>
+      </label>
+    </fieldset>
+
+    {% if views.length > 1 %}
+    <fieldset class="duo-toggle duo-toggle-view">
+      <legend class="sr-only">App screen view</legend>
+      {% for view in views %}
+      <label class="duo-toggle-option{% if loop.first %} is-selected{% endif %}">
+        <input type="radio" name="duo-view" value="{{ view.id or loop.index0 }}" class="duo-input duo-input-view"{% if loop.first %} checked{% endif %} />
+        {% if view.icon %}{{ viewIcon(view.icon) }}{% endif %}
+        <span>{{ view.label }}</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+  </div>
+
+  {% if hasCaptions %}
+  <p class="duo-caption" aria-live="polite">
+    {% for view in views %}
+    {% if view.open.caption %}
+    <span class="duo-caption-item duo-caption-open{% if loop.first %} is-active-view{% endif %}" data-duo-view="{{ view.id or loop.index0 }}">{{ view.open.caption }}</span>
+    {% endif %}
+    {% if view.closed.caption %}
+    <span class="duo-caption-item duo-caption-closed{% if loop.first %} is-active-view{% endif %}" data-duo-view="{{ view.id or loop.index0 }}">{{ view.closed.caption }}</span>
+    {% endif %}
+    {% endfor %}
+  </p>
+  {% endif %}
+</div>
+<script>
+  (function () {
+    const showcase = document.querySelector('.duo-showcase');
+    if (!showcase) return;
+
+    const frame = showcase.querySelector('.duo-device-frame');
+    const openInput = showcase.querySelector('.duo-input-open');
+    const closedInput = showcase.querySelector('.duo-input-closed');
+    const viewTargets = showcase.querySelectorAll('[data-duo-view]');
+    const toggleOptions = showcase.querySelectorAll('.duo-toggle-option');
+
+    function syncState() {
+      const isClosed = Boolean(closedInput?.checked);
+      showcase.classList.toggle('is-closed', isClosed);
+
+      const activeView = showcase.querySelector('.duo-input-view:checked')?.value;
+      if (activeView !== undefined) {
+        viewTargets.forEach((el) => {
+          el.classList.toggle('is-active-view', el.dataset.duoView === activeView);
+        });
+      }
+
+      toggleOptions.forEach((opt) => {
+        const input = opt.querySelector('.duo-input');
+        opt.classList.toggle('is-selected', Boolean(input?.checked));
+      });
+    }
+
+    showcase.addEventListener('change', syncState);
+
+    if (frame && openInput && closedInput) {
+      frame.addEventListener('click', () => {
+        const nextInput = openInput.checked ? closedInput : openInput;
+        nextInput.checked = true;
+        nextInput.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }
+  })();
+</script>

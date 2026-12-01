@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ '/assets/css/app-landing.css' | url }}" />
+  {% if isAppHomepage and app.data.hero.foldable %}
+  <link rel="stylesheet" href="{{ '/assets/css/foldable-showcase.css' | url }}" />
+  {% endif %}
   <style>
     :root {
       --primary: {{ app.data.colors.primary }};
