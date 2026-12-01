@@ -30,17 +30,18 @@ layout: false
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
 </head>
 
 <body>
-    {% macro appCard(name, description, icon, url, id, isExternal=false) %}
+    {% macro appCard(name, description, icon, url, id, color, isExternal=false) %}
     <a href="{{ url }}" class="app-card" id="{{ id }}"
+        style="--card-accent: {{ color }};"
         {% if isExternal %}target="_blank" rel="noopener noreferrer"{% endif %}>
         <div class="app-info">
             <div class="app-icon-wrapper has-image">
                 <img src="{{ icon | url }}" alt="{{ name }} Logo" class="app-icon-img" width="48"
-                    height="48">
+                    height="48" eleventy:widths="96,144" sizes="48px" loading="eager">
             </div>
             <h3 class="app-title">{{ name }}</h3>
             <p class="app-description">
@@ -79,7 +80,8 @@ layout: false
                             icon=app.fileSlug | appIcon,
                             url=app.data.externalUrl if isExternal else (('/' ~ app.fileSlug ~ '/') | url),
                             id="link-app-" ~ app.fileSlug,
-                            isExternal=isExternal
+                            isExternal=isExternal,
+                            color=app.data.color
                         ) }}
                     {% endfor %}
 
@@ -107,15 +109,10 @@ layout: false
 
         <!-- Footer -->
         <footer class="site-footer">
-            <p>&copy; <span id="current-year">2026</span> Noah Rubin Technologies, LLC. All rights reserved.</p>
+            <p>&copy; {% year %} Noah Rubin Technologies, LLC. All rights reserved.</p>
             <p><a href="mailto:hello@nrubintech.com" class="footer-link">hello@nrubintech.com</a></p>
         </footer>
     </div>
-
-    <!-- Small script to ensure copyright year is always up to date -->
-    <script>
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
 </body>
 
 </html>

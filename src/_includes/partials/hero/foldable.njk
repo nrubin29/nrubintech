@@ -32,7 +32,10 @@
         data-duo-view="{{ view.id or loop.index0 }}"
         width="1280"
         height="900"
+        eleventy:widths="600,1280"
+        sizes="(max-width: 620px) calc(100vw - 48px), 569px"
         fetchpriority="{{ 'high' if loop.first else 'low' }}"
+        {% if loop.first %}loading="eager"{% endif %}
       />
       {% endfor %}
       {% for view in views %}
@@ -43,6 +46,8 @@
         data-duo-view="{{ view.id or loop.index0 }}"
         width="879"
         height="1280"
+        eleventy:widths="300,600"
+        sizes="275px"
         fetchpriority="low"
       />
       {% endfor %}

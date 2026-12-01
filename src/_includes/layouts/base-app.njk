@@ -1,12 +1,32 @@
 {% set appIconUrl = app.fileSlug | appIcon | url %}
+{% set metaTitle = pageTitle or (app.data.name + " — " + app.data.tagline) %}
+{% set metaDescription = pageDescription or app.data.description %}
+{% set canonicalUrl = "https://nrubintech.com" + page.url %}
+{% set ogImageUrl = "https://nrubintech.com" + appIconUrl %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ pageTitle or (app.data.name + " — " + app.data.tagline) }}</title>
-  <meta name="description" content="{{ pageDescription or app.data.description }}" />
+  <title>{{ metaTitle }}</title>
+  <meta name="description" content="{{ metaDescription }}" />
+  <link rel="icon" type="image/png" href="{{ appIconUrl }}" />
+  <link rel="apple-touch-icon" href="{{ appIconUrl }}" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ canonicalUrl }}" />
+  <meta property="og:title" content="{{ metaTitle }}" />
+  <meta property="og:description" content="{{ metaDescription }}" />
+  <meta property="og:image" content="{{ ogImageUrl }}" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{ metaTitle }}" />
+  <meta name="twitter:description" content="{{ metaDescription }}" />
+  <meta name="twitter:image" content="{{ ogImageUrl }}" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,20 +34,7 @@
   {% if isAppHomepage and app.data.hero.foldable %}
   <link rel="stylesheet" href="{{ '/assets/css/foldable-showcase.css' | url }}" />
   {% endif %}
-  <style>
-    :root {
-      --primary: {{ app.data.colors.primary }};
-      --primary-light: {{ app.data.colors.light.primaryLight }};
-      --primary-mid: {{ app.data.colors.light.primaryMid }};
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --primary: {{ app.data.colors.primary }};
-        --primary-light: {{ app.data.colors.dark.primaryLight }};
-        --primary-mid: {{ app.data.colors.dark.primaryMid }};
-      }
-    }
-  </style>
+  <style>:root { --primary: {{ app.data.color }}; }</style>
 </head>
 
 <body>
@@ -35,8 +42,8 @@
   <!-- NAV -->
   <nav class="nav">
     <div class="nav-inner">
-      <a href="{{ '/' | url }}{{ app.fileSlug }}/" class="nav-logo" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;">
-        <img src="{{ appIconUrl }}" alt="{{ app.data.name }} Logo" style="width:28px;height:28px;border-radius:6px;display:block;" />
+      <a href="{{ '/' | url }}{{ app.fileSlug }}/" class="nav-logo">
+        <img src="{{ appIconUrl }}" alt="{{ app.data.name }} Logo" width="28" height="28" eleventy:widths="56,84" sizes="28px" loading="eager" />
         <span>{{ app.data.name }}</span>
       </a>
       <div class="nav-links">
@@ -47,13 +54,15 @@
   </nav>
 
   <!-- CONTENT -->
-  {{ content | safe }}
+  <main>
+    {{ content | safe }}
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-inner">
-      <a href="{{ '/' | url }}{{ app.fileSlug }}/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;font-weight:700;">
-        <img src="{{ appIconUrl }}" alt="{{ app.data.name }} Logo" style="width:24px;height:24px;border-radius:5px;display:block;" />
+      <a href="{{ '/' | url }}{{ app.fileSlug }}/" class="footer-logo">
+        <img src="{{ appIconUrl }}" alt="{{ app.data.name }} Logo" width="24" height="24" eleventy:widths="48,72" sizes="24px" />
         <span>{{ app.data.name }}</span>
       </a>
       <div class="footer-links">
@@ -61,7 +70,7 @@
         <a href="{{ '/' | url }}{{ app.fileSlug }}/terms/">Terms of Service</a>
         <a href="mailto:{{ app.fileSlug }}@nrubintech.com">{{ app.fileSlug }}@nrubintech.com</a>
       </div>
-      <p class="footer-copy">© 2026 <a href="{{ '/' | url }}" style="color: inherit; text-decoration: underline;">Noah Rubin Technologies LLC</a>. All rights reserved.</p>
+      <p class="footer-copy">&copy; {% year %} <a href="{{ '/' | url }}">Noah Rubin Technologies, LLC</a>. All rights reserved.</p>
     </div>
   </footer>
 

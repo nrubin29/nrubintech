@@ -4,14 +4,7 @@ tagline: Your Apple Music library, on vinyl.
 summary: Play the albums and playlists in your Apple Music library on a skeuomorphic turntable.
 description: Duophonic turns your Apple Music library into a crate of vinyl records and a tactile direct-drive turntable — complete with custom-pressed colored vinyl, tonearm cues, and warm surface crackle.
 appStoreUrl: https://apps.apple.com/us/app/duophonic-record-player/id6828184374
-colors:
-  primary: "#D96B27"
-  light:
-    primaryLight: "#FFF7ED"
-    primaryMid: "#FFEDD5"
-  dark:
-    primaryLight: "rgba(217, 107, 39, 0.14)"
-    primaryMid: "rgba(217, 107, 39, 0.28)"
+color: "#D96B27"
 hero:
   sub: Pull a sleeve from the wooden crate, set the record on the platter, and drop the needle — or on iPhone Duo, fold your phone closed to play.
   foldable:

@@ -4,14 +4,7 @@ tagline: Live lyrics for Spotify and Apple Music.
 summary: Synced lyrics, translations, romanization, annotations, and floating PiP for Spotify and Apple Music.
 description: LyricsBuddy shows live synced lyrics for whatever is playing on Spotify or Apple Music — with on-device translations, romanization, Genius annotations, rich track info, and floating Picture in Picture.
 appStoreUrl: "https://apps.apple.com/us/app/lyricsbuddy/id6762755070"
-colors:
-  primary: "#E0306A"
-  light:
-    primaryLight: "#FFF0F3"
-    primaryMid: "#FFD6DF"
-  dark:
-    primaryLight: "rgba(255, 94, 126, 0.14)"
-    primaryMid: "rgba(255, 94, 126, 0.28)"
+color: "#E0306A"
 hero:
   sub: Follow along line by line, translate and romanize on-device, explore annotations and credits, and float lyrics over any app.
   screenshots:

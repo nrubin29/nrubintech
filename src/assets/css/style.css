@@ -8,7 +8,6 @@
     --bg-color: #fcfcfc;
     --card-bg: #ffffff;
     --card-border: #e5e5e5;
-    --card-border-hover: #e11d48; /* Sophisticated red accent */
     --text-primary: #111111;
     --text-secondary: #555555;
     --text-muted: #888888;
@@ -33,7 +32,6 @@
         --bg-color: #0b0b0c;
         --card-bg: #141416;
         --card-border: #222225;
-        --card-border-hover: #f43f5e; /* Slightly brighter red for dark mode contrast */
         --text-primary: #f3f4f6;
         --text-secondary: #9ca3af;
         --text-muted: #6b7280;
@@ -178,23 +176,23 @@ a.app-card {
 }
 
 a.app-card:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--card-accent);
     outline-offset: 4px;
 }
 
 .app-card:not(.placeholder):hover {
-    border-color: var(--card-border-hover);
+    border-color: var(--card-accent);
     transform: translateY(-4px);
-    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--card-accent) 20%, transparent);
 }
 
 .app-card:not(.placeholder):hover .app-title {
-    color: var(--accent);
+    color: var(--card-accent);
 }
 
 @media (prefers-color-scheme: dark) {
     .app-card:not(.placeholder):hover {
-        box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--card-accent) 30%, transparent);
     }
 }
 

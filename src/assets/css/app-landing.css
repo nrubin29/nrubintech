@@ -1,11 +1,9 @@
 /* ─────────────────────────────────────────
    Generic App Landing Page Stylesheet
    Clean, minimal, warm, customizable
-   Override colors by setting:
+   Override accent color by setting:
    :root {
      --primary: ...;
-     --primary-light: ...;
-     --primary-mid: ...;
    }
  ──────────────────────────────────────────── */
 
@@ -17,8 +15,7 @@
 
 :root {
   --primary:       #FF6B8A;
-  --primary-light:  #FFF0F3;
-  --primary-mid:    #FFD6DF;
+  --primary-light: color-mix(in srgb, var(--primary) 12%, var(--bg));
   --text:          #1A1A1A;
   --text-muted:    #6B7280;
   --bg:            #FFFFFF;
@@ -85,9 +82,21 @@ body {
 }
 
 .nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
+}
+
+.nav-logo img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: block;
 }
 
 .nav-links {
@@ -123,19 +132,6 @@ body {
 .hero-content {
   width: 100%;
   max-width: 560px;
-}
-
-.badge {
-  display: inline-block;
-  background: var(--primary-light);
-  color: var(--primary);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-radius: 100px;
-  margin-bottom: 20px;
 }
 
 .hero-content h1 {
@@ -370,8 +366,20 @@ body {
 }
 
 .footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
   font-weight: 700;
   font-size: 1rem;
+}
+
+.footer-logo img {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: block;
 }
 
 .footer-links {
@@ -395,6 +403,11 @@ body {
 .footer-copy {
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.footer-copy a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 /* ── POLICY PAGES ────────────────────────── */

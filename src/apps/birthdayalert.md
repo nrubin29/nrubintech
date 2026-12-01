@@ -4,14 +4,7 @@ tagline: Never miss a birthday again.
 summary: A utility for on-device reminders of contacts' birthdays.
 description: BirthdayAlert reminds you of your contacts' birthdays so you always have time to reach out. Simple, private, and free.
 appStoreUrl: https://apps.apple.com/us/app/birthdayalert/id6766781731
-colors:
-  primary: "#FFB703"
-  light:
-    primaryLight: "#FFFBEB"
-    primaryMid: "#FEF3C7"
-  dark:
-    primaryLight: "rgba(255, 183, 3, 0.12)"
-    primaryMid: "rgba(255, 183, 3, 0.25)"
+color: "#FFB703"
 hero:
   sub: BirthdayAlert quietly watches your contacts and nudges you exactly when it matters — so you can actually reach out.
   screenshots:

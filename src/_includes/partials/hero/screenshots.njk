@@ -1,8 +1,15 @@
 {% set screenshots = app.data.hero.screenshots %}
+{% set displayWidth = '185px' if screenshots.length > 2 else '220px' %}
 <div class="hero-screenshots{% if screenshots.length == 2 %} hero-screenshots-pair{% elif screenshots.length > 2 %} hero-screenshots-gallery{% endif %}">
   {% for screenshot in screenshots %}
   <div class="phone-frame">
-    <img src="{{ screenshot.src | url }}" alt="{{ screenshot.alt }}" />
+    <img
+      src="{{ screenshot.src | url }}"
+      alt="{{ screenshot.alt }}"
+      eleventy:widths="440,660"
+      sizes="(max-width: 480px) 130px, (max-width: 768px) 160px, {{ displayWidth }}"
+      {% if loop.index <= 2 %}loading="eager"{% endif %}
+    />
   </div>
   {% endfor %}
 </div>
