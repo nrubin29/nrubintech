@@ -61,29 +61,12 @@ callout:
   desc: Duophonic connects directly to your Apple Music library on-device using Apple's MusicKit framework. There are no accounts to create, no analytics or tracking, and nothing sent to any external server.
 privacyPolicy:
   lastUpdated: October 28, 2026
-  sections:
-    - title: 1. Information We Access
-      content: |
-        **Apple Music & Media Library.** The App requests permission to access your Apple Music library on your device in order to display your albums and playlists in the record crate, sample album artwork colors, and play records through Apple's native MusicKit player. When an album in your library is missing artwork or color metadata, the App may query the Apple Music catalog via MusicKit solely to retrieve matching artwork. None of your library data or listening activity is transmitted to any server operated by us.
-    - title: 2. Information We Do Not Collect
-      content: |
-        - We do not collect, transmit, or store any personal data on external servers.
-        - We do not create or require user accounts.
-        - We do not use analytics, advertising SDKs, or crash-reporting services.
-        - We do not track your listening history or usage of the App.
-        - We do not sell, share, or otherwise disclose your information to third parties.
-    - title: 3. Data Storage
-      content: |
-        All App preferences (such as whether the record has been brushed clean and onboarding state) are stored locally using iOS's standard UserDefaults mechanism on your device. No data leaves your device.
-    - title: 4. Children's Privacy
-      content: |
-        Duophonic does not knowingly collect any information from children under the age of 13. Because the App collects no personal data, it poses no special risk to children's privacy.
-    - title: 5. Third-Party Services
-      content: |
-        The App does not integrate with any third-party SDKs, analytics providers, or advertising networks. All functionality is implemented using Apple's native frameworks (MusicKit, AVFoundation, SwiftUI). Use of Apple Music is subject to Apple's own terms and privacy policy.
-    - title: 6. Changes to This Policy
-      content: |
-        We may update this Privacy Policy from time to time. If we make changes, we will update the "Last updated" date at the top of this page. Continued use of the App after any changes constitutes your acceptance of the updated policy.
+  informationWeAccess: |
+    **Apple Music & Media Library.** The App requests permission to access your Apple Music library on your device in order to display your albums and playlists in the record crate, sample album artwork colors, and play records through Apple's native MusicKit player. When an album in your library is missing artwork or color metadata, the App may query the Apple Music catalog via MusicKit solely to retrieve matching artwork. None of your library data or listening activity is transmitted to any server operated by us.
+  dataStorage: |
+    All App preferences (such as whether the record has been brushed clean and onboarding state) are stored locally using iOS's standard UserDefaults mechanism on your device. No data leaves your device.
+  thirdPartyServices: |
+    The App does not integrate with any third-party SDKs, analytics providers, or advertising networks. All functionality is implemented using Apple's native frameworks (MusicKit, AVFoundation, SwiftUI). Use of Apple Music is subject to Apple's own terms and privacy policy.
 termsOfService:
   lastUpdated: October 28, 2026
   customSections:

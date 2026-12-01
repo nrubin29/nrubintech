@@ -53,34 +53,18 @@ callout:
   desc: LyricsBuddy connects directly to Spotify or Apple Music on your device, translates and romanizes lyrics locally, and never creates accounts, tracks your listening, or collects analytics.
 privacyPolicy:
   lastUpdated: November 13, 2026
-  sections:
-    - title: 1. Information We Access
-      content: |
-        **Music Playback & Library.** When you connect Spotify (via the Spotify iOS SDK) or Apple Music (via Apple's MusicKit framework), the App accesses your currently playing track metadata, playback position, and playback controls on your device so it can display synced lyrics and let you play, pause, or seek.
+  informationWeAccess: |
+    **Music Playback & Library.** When you connect Spotify (via the Spotify iOS SDK) or Apple Music (via Apple's MusicKit framework), the App accesses your currently playing track metadata, playback position, and playback controls on your device so it can display synced lyrics and let you play, pause, or seek.
 
-        **Lyrics & Track Metadata Lookups.** To fetch synced lyrics, annotations, and song, album, and artist details, the App sends only the currently playing track's title, artist, album, and duration/ISRC to third-party services including LRCLIB, Genius, MusicBrainz, Wikipedia, Last.fm, and setlist.fm. No personal account information or user identifiers are transmitted by us.
-    - title: 2. On-Device Processing
+    **Lyrics & Track Metadata Lookups.** To fetch synced lyrics, annotations, and song, album, and artist details, the App sends only the currently playing track's title, artist, album, and duration/ISRC to third-party services including LRCLIB, Genius, MusicBrainz, Wikipedia, Last.fm, and setlist.fm. No personal account information or user identifiers are transmitted by us.
+  customSections:
+    - title: On-Device Processing
       content: |
         Language detection, romanization, Simplified/Traditional Chinese conversion, lyric card image rendering, and lyric translations (powered by Apple's Translation framework) are performed entirely on your device.
-    - title: 3. Information We Do Not Collect
-      content: |
-        - We do not operate backend servers or collect, transmit, or store any personal data.
-        - We do not create or require LyricsBuddy user accounts.
-        - We do not use analytics, advertising SDKs, or crash-reporting services.
-        - We do not track your listening history or usage of the App.
-        - We do not sell, share, or otherwise disclose your information to third parties.
-    - title: 4. Data Storage
-      content: |
-        App preferences (such as romanization, script, and floating lyrics settings) and cached lyrics are stored locally on your device. You can clear cached data or remove the App at any time.
-    - title: 5. Children's Privacy
-      content: |
-        LyricsBuddy does not knowingly collect any personal information from children under the age of 13.
-    - title: 6. Third-Party Services
-      content: |
-        Connecting Spotify or Apple Music is subject to Spotify's and Apple's respective terms and privacy policies. Lyrics and metadata lookups are subject to the privacy policies of LRCLIB, Genius, MusicBrainz, Wikipedia, Last.fm, and setlist.fm.
-    - title: 7. Changes to This Policy
-      content: |
-        We may update this Privacy Policy from time to time. If we make changes, we will update the "Last updated" date at the top of this page. Continued use of the App after any changes constitutes your acceptance of the updated policy.
+  dataStorage: |
+    App preferences (such as romanization, script, and floating lyrics settings) and cached lyrics are stored locally on your device. You can clear cached data or remove the App at any time.
+  thirdPartyServices: |
+    Connecting Spotify or Apple Music is subject to Spotify's and Apple's respective terms and privacy policies. Lyrics and metadata lookups are subject to the privacy policies of LRCLIB, Genius, MusicBrainz, Wikipedia, Last.fm, and setlist.fm.
 termsOfService:
   lastUpdated: November 13, 2026
   customSections:

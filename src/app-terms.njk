@@ -7,7 +7,7 @@ permalink: "{{ app.fileSlug }}/terms/index.html"
 layout: layouts/base-app.njk
 eleventyComputed:
   pageTitle: "Terms of Service — {{ app.data.name }}"
-  pageDescription: "{{ app.data.termsOfService.description or ('Terms of Service for ' + app.data.name + '.') }}"
+  pageDescription: "Terms of Service for {{ app.data.name }}."
 ---
 
   <div class="policy-hero">

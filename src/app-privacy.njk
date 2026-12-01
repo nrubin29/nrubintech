@@ -7,7 +7,7 @@ permalink: "{{ app.fileSlug }}/privacy/index.html"
 layout: layouts/base-app.njk
 eleventyComputed:
   pageTitle: "Privacy Policy — {{ app.data.name }}"
-  pageDescription: "{{ app.data.privacyPolicy.description or ('Privacy Policy for ' + app.data.name + '.') }}"
+  pageDescription: "Privacy Policy for {{ app.data.name }}."
 ---
 
   <div class="policy-hero">
@@ -18,8 +18,40 @@ eleventyComputed:
   <div class="policy-body">
     <p>{{ app.data.name }} ("the App," "we," "our," or "us") is designed with privacy as a first principle. This policy explains what information the App accesses, how it is used, and what we do not do with it.</p>
 
-    {% for section in app.data.privacyPolicy.sections %}
-      <h2>{{ section.title }}</h2>
+    {% set counter = 1 %}
+
+    <h2>{{ counter }}. Information We Access</h2>
+    <div>{{ app.data.privacyPolicy.informationWeAccess | markdown | safe }}</div>
+    {% set counter = counter + 1 %}
+
+    {% for section in app.data.privacyPolicy.customSections %}
+      <h2>{{ counter }}. {{ section.title }}</h2>
       <div>{{ section.content | markdown | safe }}</div>
+      {% set counter = counter + 1 %}
     {% endfor %}
+
+    <h2>{{ counter }}. Information We Do Not Collect</h2>
+    <ul>
+      <li>We do not collect, transmit, or store any personal data on external servers.</li>
+      <li>We do not create or require user accounts.</li>
+      <li>We do not use analytics, advertising SDKs, or crash-reporting services.</li>
+      <li>We do not track your usage of the App.</li>
+      <li>We do not sell, share, or otherwise disclose your information to third parties.</li>
+    </ul>
+    {% set counter = counter + 1 %}
+
+    <h2>{{ counter }}. Data Storage</h2>
+    <div>{{ app.data.privacyPolicy.dataStorage | markdown | safe }}</div>
+    {% set counter = counter + 1 %}
+
+    <h2>{{ counter }}. Children's Privacy</h2>
+    <p>{{ app.data.name }} does not knowingly collect any personal information from children under the age of 13. Because the App collects no personal data, it poses no special risk to children's privacy.</p>
+    {% set counter = counter + 1 %}
+
+    <h2>{{ counter }}. Third-Party Services</h2>
+    <div>{{ app.data.privacyPolicy.thirdPartyServices | markdown | safe }}</div>
+    {% set counter = counter + 1 %}
+
+    <h2>{{ counter }}. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. If we make changes, we will update the "Last updated" date at the top of this page. Continued use of the App after any changes constitutes your acceptance of the updated policy.</p>
   </div>
