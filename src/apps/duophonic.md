@@ -1,9 +1,5 @@
 ---
-tags: app
-permalink: false
-order: 2
 name: Duophonic
-icon: /assets/icons/duophonic.png
 tagline: Your Apple Music library, on vinyl.
 summary: Play the albums and playlists in your Apple Music library on a skeuomorphic turntable.
 description: Duophonic turns your Apple Music library into a crate of vinyl records and a tactile direct-drive turntable — complete with custom-pressed colored vinyl, tonearm cues, and warm surface crackle.
@@ -56,7 +52,6 @@ features:
     title: Warm Surface Audio
     desc: Real-time synthesized needle drops, vinyl crackle, and rotational rumble bring the room to life — or sweep the anti-static carbon brush across the record for a clean play.
 callout:
-  icon: 🔒
   title: Your music stays yours.
   desc: Duophonic connects directly to your Apple Music library on-device using Apple's MusicKit framework. There are no accounts to create, no analytics or tracking, and nothing sent to any external server.
 privacyPolicy:

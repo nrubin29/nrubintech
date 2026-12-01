@@ -1,9 +1,5 @@
 ---
-tags: app
-permalink: false
-order: 1
 name: LyricsBuddy
-icon: /assets/icons/lyricsbuddy.png
 tagline: Live lyrics for Spotify and Apple Music.
 summary: Synced lyrics, translations, romanization, annotations, and floating PiP for Spotify and Apple Music.
 description: LyricsBuddy shows live synced lyrics for whatever is playing on Spotify or Apple Music — with on-device translations, romanization, Genius annotations, rich track info, and floating Picture in Picture.
@@ -48,7 +44,6 @@ features:
     title: Floating Lyrics (PiP)
     desc: Keep live lyrics floating over other apps automatically when you switch away, with built-in playback controls.
 callout:
-  icon: 🔒
   title: Private by design.
   desc: LyricsBuddy connects directly to Spotify or Apple Music on your device, translates and romanizes lyrics locally, and never creates accounts, tracks your listening, or collects analytics.
 privacyPolicy:

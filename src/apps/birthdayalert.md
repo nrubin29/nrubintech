@@ -1,9 +1,5 @@
 ---
-tags: app
-permalink: false
-order: 3
 name: BirthdayAlert
-icon: /assets/icons/birthdayalert.png
 tagline: Never miss a birthday again.
 summary: A utility for on-device reminders of contacts' birthdays.
 description: BirthdayAlert reminds you of your contacts' birthdays so you always have time to reach out. Simple, private, and free.
@@ -38,7 +34,6 @@ features:
     title: Check-In System
     desc: Mark birthdays as handled once you've reached out, so you don't get nagged after you've already sent a message.
 callout:
-  icon: 🔒
   title: Your data stays on your device.
   desc: BirthdayAlert reads your contacts to find birthdays and schedules local notifications — that's it. There are no accounts to create, no data sent to any server, and nothing stored outside your phone.
 privacyPolicy:

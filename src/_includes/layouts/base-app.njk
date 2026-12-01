@@ -1,3 +1,4 @@
+{% set appIconUrl = app.fileSlug | appIcon | url %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -35,7 +36,7 @@
   <nav class="nav">
     <div class="nav-inner">
       <a href="{{ '/' | url }}{{ app.fileSlug }}/" class="nav-logo" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;">
-        <img src="{{ app.data.icon | url }}" alt="{{ app.data.name }} Logo" style="width:28px;height:28px;border-radius:6px;display:block;" />
+        <img src="{{ appIconUrl }}" alt="{{ app.data.name }} Logo" style="width:28px;height:28px;border-radius:6px;display:block;" />
         <span>{{ app.data.name }}</span>
       </a>
       <div class="nav-links">
@@ -52,7 +53,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <a href="{{ '/' | url }}{{ app.fileSlug }}/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;font-weight:700;">
-        <img src="{{ app.data.icon | url }}" alt="{{ app.data.name }} Logo" style="width:24px;height:24px;border-radius:5px;display:block;" />
+        <img src="{{ appIconUrl }}" alt="{{ app.data.name }} Logo" style="width:24px;height:24px;border-radius:5px;display:block;" />
         <span>{{ app.data.name }}</span>
       </a>
       <div class="footer-links">

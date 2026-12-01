@@ -1,6 +1,6 @@
 ---
 pagination:
-  data: collections.app
+  data: collections.hostedApps
   size: 1
   alias: app
 permalink: "{{ app.fileSlug }}/index.html"
@@ -53,7 +53,7 @@ isAppHomepage: true
         <a href="{{ '/' | url }}{{ app.fileSlug }}/privacy/" class="link-arrow">Read our Privacy Policy →</a>
       </div>
       <div class="privacy-icon-wrap">
-        <div class="privacy-icon">{{ app.data.callout.icon }}</div>
+        <div class="privacy-icon">🔒</div>
       </div>
     </div>
   </section>
