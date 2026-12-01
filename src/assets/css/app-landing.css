@@ -81,6 +81,37 @@ body {
   justify-content: space-between;
 }
 
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nav-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 50%;
+  transition: color 0.2s, transform 0.15s;
+}
+
+.nav-home:hover {
+  color: var(--text);
+  transform: scale(1.06);
+}
+
+.nav-sep {
+  color: var(--text-muted);
+  opacity: 0.4;
+  font-size: 1.1rem;
+  font-weight: 300;
+  user-select: none;
+  line-height: 1;
+}
+
 .nav-logo {
   display: flex;
   align-items: center;
@@ -114,6 +145,14 @@ body {
 
 .nav-links a:hover {
   color: var(--text);
+}
+
+.nav-home:focus-visible,
+.nav-logo:focus-visible,
+.nav-links a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 /* ── HERO ────────────────────────────────── */
@@ -405,11 +444,6 @@ body {
   color: var(--text-muted);
 }
 
-.footer-copy a {
-  color: inherit;
-  text-decoration: underline;
-}
-
 /* ── POLICY PAGES ────────────────────────── */
 
 .policy-hero {
@@ -496,6 +530,14 @@ body {
 }
 
 @media (max-width: 480px) {
+  .nav-brand {
+    gap: 8px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
   .feature-grid {
     grid-template-columns: 1fr;
   }

@@ -40,12 +40,21 @@
 <body>
 
   <!-- NAV -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
-      <a href="{{ '/' | url }}{{ app.fileSlug }}/" class="nav-logo">
-        <img src="{{ appIconUrl }}" alt="{{ app.data.name }} Logo" width="28" height="28" eleventy:widths="56,84" sizes="28px" loading="eager" />
-        <span>{{ app.data.name }}</span>
-      </a>
+      <div class="nav-brand">
+        <a href="{{ '/' | url }}" class="nav-home" aria-label="Noah Rubin Technologies Home" title="Noah Rubin Technologies">
+          <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="5" />
+            <path d="M35 70V30L55 52.5L55 30H65V70L45 47.5L45 70H35Z" fill="currentColor" />
+          </svg>
+        </a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a href="{{ '/' | url }}{{ app.fileSlug }}/" class="nav-logo">
+          <img src="{{ appIconUrl }}" alt="{{ app.data.name }} Logo" width="28" height="28" eleventy:widths="56,84" sizes="28px" loading="eager" />
+          <span>{{ app.data.name }}</span>
+        </a>
+      </div>
       <div class="nav-links">
         <a href="{{ '/' | url }}{{ app.fileSlug }}/privacy/">Privacy</a>
         <a href="{{ '/' | url }}{{ app.fileSlug }}/terms/">Terms</a>
@@ -70,7 +79,7 @@
         <a href="{{ '/' | url }}{{ app.fileSlug }}/terms/">Terms of Service</a>
         <a href="mailto:{{ app.fileSlug }}@nrubintech.com">{{ app.fileSlug }}@nrubintech.com</a>
       </div>
-      <p class="footer-copy">&copy; {% year %} <a href="{{ '/' | url }}">Noah Rubin Technologies, LLC</a>. All rights reserved.</p>
+      <p class="footer-copy">&copy; {% year %} Noah Rubin Technologies, LLC. All rights reserved.</p>
     </div>
   </footer>
 
