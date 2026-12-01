@@ -5,9 +5,10 @@ pagination:
   alias: app
 permalink: "{{ app.fileSlug }}/privacy/index.html"
 layout: layouts/base-app.njk
+eleventyComputed:
+  pageTitle: "Privacy Policy — {{ app.data.name }}"
+  pageDescription: "{{ app.data.privacyPolicy.description or ('Privacy Policy for ' + app.data.name + '.') }}"
 ---
-{% set pageTitle = "Privacy Policy — " + app.data.name %}
-{% set pageDescription = "Privacy Policy for " + app.data.name + ". Your data stays on your device." %}
 
   <div class="policy-hero">
     <h1>Privacy Policy</h1>

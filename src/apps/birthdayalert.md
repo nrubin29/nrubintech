@@ -76,5 +76,5 @@ termsOfService:
         The App requests access to your device's Contacts solely to read birthday information associated with your contacts. By granting this permission, you acknowledge that the App may access your contact data locally on your device. This data is never transmitted externally. You may revoke this permission at any time in your device's Settings.
     - title: Notifications
       content: |
-        BirthdayAlert schedules local notifications to remind you of upcoming birthdays. All notifications are generated on-device. You may disable notifications at any time via your device's Settings or within the App.
+        BirthdayAlert schedules local notifications to remind you of upcoming birthdays. All notifications are generated on-device. We do not guarantee that notifications or reminders will be delivered at any particular time. You may disable notifications at any time via your device's Settings or within the App.
 ---
