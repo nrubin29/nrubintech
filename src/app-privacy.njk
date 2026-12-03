@@ -32,11 +32,19 @@ eleventyComputed:
 
     <h2>{{ counter }}. Information We Do Not Collect</h2>
     <ul>
+      {% if app.data.privacyPolicy.dataLeavesDevice %}
+      <li>We do not collect personal data or store it on our servers. Requests the App sends over the network carry only what is needed to answer them, as described above.</li>
+      {% else %}
       <li>We do not collect, transmit, or store any personal data on external servers.</li>
+      {% endif %}
       <li>We do not create or require user accounts.</li>
       <li>We do not use analytics, advertising SDKs, or crash-reporting services.</li>
       <li>We do not track your usage of the App.</li>
+      {% if app.data.privacyPolicy.dataLeavesDevice %}
+      <li>We do not sell your information, and we do not share it with third parties except to pass along what a request needs to the service that answers it, as described above.</li>
+      {% else %}
       <li>We do not sell, share, or otherwise disclose your information to third parties.</li>
+      {% endif %}
     </ul>
     {% set counter = counter + 1 %}
 

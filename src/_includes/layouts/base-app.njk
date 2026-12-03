@@ -11,6 +11,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ metaTitle }}</title>
   <meta name="description" content="{{ metaDescription }}" />
+  {% if app.data.keywords %}
+  <meta name="keywords" content="{{ app.data.keywords }}" />
+  {% endif %}
   <link rel="icon" type="image/png" href="{{ appIconUrl }}" />
   <link rel="apple-touch-icon" href="{{ appIconUrl }}" />
 
