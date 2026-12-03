@@ -53,6 +53,17 @@ hero:
         src: /assets/apps/lyricsbuddy/screenshot-closed-lyricCard.jpg
         alt: LyricsBuddy closed on iPhone Duo cover display showing the Share Lyrics composer with a lyric card for "Hold the light a little longer" and a list of lines to choose from
         caption: Folded — make and share lyric cards from the cover display too.
+    - id: pip
+      label: Floating
+      icon: pip
+      open:
+        src: /assets/apps/lyricsbuddy/screenshot-open-pip.jpg
+        alt: LyricsBuddy open on iPhone Duo showing a floating Picture in Picture lyrics window with the line "Paint the water gold below" over the Home Screen
+        caption: Unfolded — switch away and the current lyric keeps floating over other apps.
+      closed:
+        src: /assets/apps/lyricsbuddy/screenshot-closed-pip.jpg
+        alt: LyricsBuddy closed on iPhone Duo cover display showing a floating Picture in Picture lyrics window with the line "Paint the water gold below" over the Home Screen
+        caption: Folded — floating lyrics follow you onto the cover display.
 featuresTitle: Go deeper into the songs you love.
 features:
   - icon: 🎤
