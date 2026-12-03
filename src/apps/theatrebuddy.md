@@ -8,43 +8,21 @@ appStoreUrl: https://apps.apple.com/app/id6840777866
 color: "#B0142F"
 hero:
   sub: Swipe through what's coming to AMC, then see every showtime for the movies you picked at the theatres you actually go to.
-  foldable:
-    - id: showtimes
-      label: Showtimes
-      icon: ticket
-      open:
-        src: /assets/apps/theatrebuddy/screenshot-open-showtimes.jpg
-        alt: TheatreBuddy open on iPhone Duo showing the Showtimes tab with a row of day tickets and Thursday's showings of Copper Canyon Getaway and Starfall Protocol at Northbrook Commons 16, Lakeshore 14 and Riverwalk 12
-      closed:
-        src: /assets/apps/theatrebuddy/screenshot-closed-showtimes.jpg
-        alt: TheatreBuddy closed on iPhone Duo cover display showing the Showtimes tab with Thursday's showings listed by start time
-    - id: queue
-      label: Queue
-      icon: cards
-      open:
-        src: /assets/apps/theatrebuddy/screenshot-open-queue.jpg
-        alt: TheatreBuddy open on iPhone Duo showing the Queue with a Velocity Unbound movie card, tickets on sale, above pass and like buttons
-      closed:
-        src: /assets/apps/theatrebuddy/screenshot-closed-queue.jpg
-        alt: TheatreBuddy closed on iPhone Duo cover display showing the Queue's Velocity Unbound movie card with pass and like buttons
-    - id: movie
-      label: Movie
-      icon: film
-      open:
-        src: /assets/apps/theatrebuddy/screenshot-open-movie.jpg
-        alt: TheatreBuddy open on iPhone Duo showing Starfall Protocol with Trailer and Seen It buttons and its Thursday showtimes, including IMAX and Dolby, at three AMC theatres
-      closed:
-        src: /assets/apps/theatrebuddy/screenshot-closed-movie.jpg
-        alt: TheatreBuddy closed on iPhone Duo cover display showing Starfall Protocol's poster and showtimes at AMC Lakeshore 14 and AMC Riverwalk 12
-    - id: trips
-      label: Trips
-      icon: airplane
-      open:
-        src: /assets/apps/theatrebuddy/screenshot-open-trips.jpg
-        alt: TheatreBuddy open on iPhone Duo showing Theatre Sets for Home near Chicago and Denver, and a Denver trip from December 10 to 13
-      closed:
-        src: /assets/apps/theatrebuddy/screenshot-closed-trips.jpg
-        alt: TheatreBuddy closed on iPhone Duo cover display showing the Home and Denver theatre sets and an upcoming Denver trip
+  screenshots:
+    - src: /assets/apps/theatrebuddy/1-showtimes.png
+      alt: TheatreBuddy Showtimes tab with a row of day tickets and Thursday's showings of Copper Canyon Getaway and Starfall Protocol at Northbrook Commons 16, Lakeshore 14 and Riverwalk 12
+    - src: /assets/apps/theatrebuddy/2-queue.png
+      alt: TheatreBuddy Queue showing a Velocity Unbound movie card with tickets on sale, above pass and like buttons
+    - src: /assets/apps/theatrebuddy/3-movie.png
+      alt: TheatreBuddy movie page for Starfall Protocol with Trailer and Seen It buttons and its Thursday showtimes, including IMAX and Dolby, at three AMC theatres
+    - src: /assets/apps/theatrebuddy/4-theatres.png
+      alt: TheatreBuddy Theatres tab listing what's playing at AMC Lakeshore 14 on Thursday with showtimes under each movie
+    - src: /assets/apps/theatrebuddy/5-watchlist.png
+      alt: TheatreBuddy Movies tab with Midnight at the Grand Velvet under Leaving Soon, last day Saturday, and other movies at your theatres with their next showtimes
+    - src: /assets/apps/theatrebuddy/6-trips.png
+      alt: TheatreBuddy Theatre Sets screen with Home near Chicago, a Denver set, and a Denver trip from December 10 to 13
+    - src: /assets/apps/theatrebuddy/7-voucher.png
+      alt: TheatreBuddy AMC ticket voucher showing barcodes for its code and PIN with a Mark as Redeemed button
 featuresTitle: Built for regulars at AMC.
 features:
   - icon: 🎬
