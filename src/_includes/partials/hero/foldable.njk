@@ -103,7 +103,7 @@
     </fieldset>
 
     {% if views.length > 1 %}
-    <fieldset class="duo-toggle duo-toggle-view">
+    <fieldset class="duo-toggle duo-toggle-view{% if views.length > 3 %} duo-toggle-many" style="--duo-view-columns: {{ (views.length / 2) | round(0, 'ceil') }}{% endif %}">
       <legend class="sr-only">App screen view</legend>
       {% for view in views %}
       <label class="duo-toggle-option{% if loop.first %} is-selected{% endif %}">

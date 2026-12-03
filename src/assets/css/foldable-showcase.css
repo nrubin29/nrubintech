@@ -17,6 +17,7 @@
   align-items: center;
   gap: 20px;
   width: 100%;
+  container: duo-showcase / inline-size;
 }
 
 .duo-showcase:has(.duo-input-closed:checked) {
@@ -107,16 +108,23 @@
   padding: 4px;
   border-radius: 100px;
   display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
   gap: 4px;
-  max-width: 100%;
 }
 
-/* When many views wrap onto more rows, a pill shape no longer fits */
-.duo-toggle:has(.duo-toggle-option:nth-of-type(4)) {
-  border-radius: 24px;
+/* Many views don't fit on one row on a phone: lay them out in two rows of
+   content-sized columns, so the box stays as narrow as its buttons. */
+@container duo-showcase (max-width: 600px) {
+  .duo-toggle-many {
+    display: inline-grid;
+    grid-template-columns: repeat(var(--duo-view-columns), auto);
+    border-radius: 24px;
+  }
+
+  .duo-toggle-many .duo-toggle-option {
+    justify-content: center;
+    padding: 7px 12px;
+  }
 }
 
 .duo-toggle-option {

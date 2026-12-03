@@ -54,7 +54,7 @@ hero:
         alt: LyricsBuddy closed on iPhone Duo cover display showing the Share Lyrics composer with a lyric card for "Hold the light a little longer" and a list of lines to choose from
         caption: Folded — make and share lyric cards from the cover display too.
     - id: pip
-      label: Floating
+      label: PiP
       icon: pip
       open:
         src: /assets/apps/lyricsbuddy/screenshot-open-pip.jpg
