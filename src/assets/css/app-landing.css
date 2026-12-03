@@ -297,6 +297,24 @@ body {
   gap: 24px;
 }
 
+/* 5 features: balanced 2-over-3 bento grid */
+.feature-grid:has(> :nth-child(5):last-child) {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.feature-grid:has(> :nth-child(5):last-child) > :nth-child(-n+2) {
+  grid-column: span 3;
+}
+
+.feature-grid:has(> :nth-child(5):last-child) > :nth-child(n+3) {
+  grid-column: span 2;
+}
+
+/* 6+ features: balanced 3-column grid (3x2 for 6) */
+.feature-grid:has(> :nth-child(6)) {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .feature-card {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -524,8 +542,18 @@ body {
     margin: 0 0 24px;
   }
 
-  .feature-grid {
-    grid-template-columns: 1fr 1fr;
+  .feature-grid,
+  .feature-grid:has(> :nth-child(5):last-child),
+  .feature-grid:has(> :nth-child(6)) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature-grid:has(> :nth-child(5):last-child) > .feature-card {
+    grid-column: auto;
+  }
+
+  .feature-grid:has(> :nth-child(5):last-child) > :first-child {
+    grid-column: span 2;
   }
 }
 
@@ -538,8 +566,14 @@ body {
     gap: 18px;
   }
 
-  .feature-grid {
+  .feature-grid,
+  .feature-grid:has(> :nth-child(5):last-child),
+  .feature-grid:has(> :nth-child(6)) {
     grid-template-columns: 1fr;
+  }
+
+  .feature-grid:has(> :nth-child(5):last-child) > :first-child {
+    grid-column: auto;
   }
 
   .phone-frame img,
