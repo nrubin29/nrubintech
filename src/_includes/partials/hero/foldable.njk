@@ -81,7 +81,7 @@
     </div>
   </div>
 
-  <div class="duo-controls">
+  <div class="duo-controls{% if views.length > 3 %} duo-controls-many{% endif %}">
     <fieldset class="duo-toggle duo-toggle-state">
       <legend class="sr-only">iPhone Duo display state</legend>
       <label class="duo-toggle-option is-selected">
@@ -103,7 +103,7 @@
     </fieldset>
 
     {% if views.length > 1 %}
-    <fieldset class="duo-toggle duo-toggle-view{% if views.length > 3 %} duo-toggle-many{% endif %}">
+    <fieldset class="duo-toggle duo-toggle-view">
       <legend class="sr-only">App screen view</legend>
       {% for view in views %}
       <label class="duo-toggle-option{% if loop.first %} is-selected{% endif %}">
