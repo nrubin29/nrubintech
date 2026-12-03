@@ -112,18 +112,23 @@
   gap: 4px;
 }
 
-/* Many views don't fit on one row on a phone: lay them out in two rows of
-   content-sized columns, so the box stays as narrow as its buttons. */
+/* Many views don't fit on one row on a phone: lay them out two across, like
+   the Open/Closed toggle, so the box stays as narrow as its buttons. */
 @container duo-showcase (max-width: 600px) {
   .duo-toggle-many {
     display: inline-grid;
-    grid-template-columns: repeat(var(--duo-view-columns), auto);
+    grid-template-columns: repeat(2, 1fr);
     border-radius: 24px;
   }
 
   .duo-toggle-many .duo-toggle-option {
     justify-content: center;
-    padding: 7px 12px;
+  }
+
+  /* An odd one out gets its own row, centered under the pairs above it */
+  .duo-toggle-many .duo-toggle-option:last-of-type:nth-of-type(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
   }
 }
 
