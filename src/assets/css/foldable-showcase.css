@@ -17,6 +17,7 @@
   align-items: center;
   gap: 20px;
   width: 100%;
+  container: duo-showcase / inline-size;
 }
 
 .duo-showcase:has(.duo-input-closed:checked) {
@@ -109,6 +110,33 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+
+/* Many views don't fit on one row on a phone: stack the Open/Closed toggle and
+   the view toggle into one column of the same width, each laid out two across
+   on the same equal-width grid, so every button is the same size. An odd last
+   view sits centered on its own row. (Four tracks, each button spanning two,
+   so that centered button keeps the same width.) */
+@container duo-showcase (max-width: 600px) {
+  .duo-controls-many {
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .duo-controls-many .duo-toggle {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-radius: 24px;
+  }
+
+  .duo-controls-many .duo-toggle-option {
+    grid-column: span 2;
+    justify-content: center;
+  }
+
+  .duo-controls-many .duo-toggle-option:last-of-type:nth-of-type(odd) {
+    grid-column: 2 / span 2;
+  }
 }
 
 .duo-toggle-option {
