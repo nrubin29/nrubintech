@@ -25,19 +25,19 @@ hero:
       alt: TheatreBuddy AMC ticket voucher showing barcodes for its code and PIN with a Mark as Redeemed button
 featuresTitle: Built for regulars at AMC.
 features:
-  - icon: 🎬
+  - icon: layers
     title: Swipe the Queue
     desc: New movies arrive as cards on a stack. Swipe right on the ones you want to see.
-  - icon: 🎟️
+  - icon: clapperboard
     title: Your Showtimes
     desc: Every showing of your movies at your theatres, organized by start time, movie, or theatre.
-  - icon: 🔔
+  - icon: bell-ring
     title: Movie Alerts
     desc: Get a notification when a movie you're interested in opens, and another before it leaves your theatres.
-  - icon: ✈️
+  - icon: plane
     title: Theatre Sets and Trips
     desc: Group the theatres you go to at home and away. Add a trip and your showtimes switch to that city for those days.
-  - icon: 🍿
+  - icon: ticket
     title: Stubs and Vouchers
     desc: Store your AMC Stubs card and ticket and popcorn vouchers, ready to scan at the box office.
 callout:

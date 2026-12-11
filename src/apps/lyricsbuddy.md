@@ -66,19 +66,19 @@ hero:
         caption: Folded — floating lyrics follow you onto the cover display.
 featuresTitle: Go deeper into the songs you love.
 features:
-  - icon: 🎤
+  - icon: mic-vocal
     title: Synced Lyrics
     desc: Lyrics scroll in time with Spotify or Apple Music, with tap-to-seek and artwork-tinted backgrounds.
-  - icon: 🌏
+  - icon: languages
     title: Translation & Romanization
     desc: Translate lyrics on-device into your language and view pinyin, rōmaji, or Korean romanization above each line.
-  - icon: 💬
+  - icon: message-square-quote
     title: Annotations & Song Details
     desc: Read Genius lyric annotations inline, plus songwriting credits, album history, Wikipedia articles, and setlist stats.
-  - icon: 🪟
+  - icon: picture-in-picture-2
     title: Floating Lyrics (PiP)
     desc: Keep live lyrics floating over other apps automatically when you switch away, with built-in playback controls.
-  - icon: 🔗
+  - icon: share-2
     title: Lyrics Cards & Sharing
     desc: Turn your favorite lyrics into a shareable image, or share a link to the song that opens in any streaming service.
 callout:

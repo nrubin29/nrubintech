@@ -14,16 +14,16 @@ hero:
       alt: BirthdayAlert settings screen showing notification controls
 featuresTitle: Everything you need, nothing you don't.
 features:
-  - icon: 🎂
+  - icon: cake
     title: Today & This Week
     desc: See who's celebrating today front and center, plus a glanceable list of birthdays coming up this week.
-  - icon: 🔔
+  - icon: bell-ring
     title: Smart Notifications
     desc: Get reminded at the time you choose. Set repeating reminders throughout the day so nothing slips through.
-  - icon: 🔒
+  - icon: lock
     title: Private by Design
     desc: Your contacts never leave your device. No accounts, no servers, no data collection — ever.
-  - icon: ✅
+  - icon: circle-check
     title: Check-In System
     desc: Mark birthdays as handled once you've reached out, so you don't get nagged after you've already sent a message.
 callout:

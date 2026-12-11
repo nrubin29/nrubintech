@@ -35,7 +35,7 @@ isAppHomepage: true
       <div class="feature-grid">
         {% for feature in app.data.features %}
         <div class="feature-card">
-          <div class="feature-icon">{{ feature.icon }}</div>
+          <div class="feature-icon">{{ feature.icon | lucideIcon | safe }}</div>
           <h3>{{ feature.title }}</h3>
           <p>{{ feature.desc }}</p>
         </div>
@@ -53,7 +53,7 @@ isAppHomepage: true
         <a href="{{ '/' | url }}{{ app.fileSlug }}/privacy/" class="link-arrow">Read our Privacy Policy →</a>
       </div>
       <div class="privacy-icon-wrap">
-        <div class="privacy-icon">🔒</div>
+        <div class="privacy-icon">{{ "shield-check" | lucideIcon | safe }}</div>
       </div>
     </div>
   </section>

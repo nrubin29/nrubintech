@@ -32,16 +32,16 @@ hero:
         caption: Folded gatefold — album notes and tracklist stacked for the cover display.
 featuresTitle: Built for the ritual of putting on a record.
 features:
-  - icon: 🎛️
+  - icon: turntable
     title: Tactile Turntable
     desc: Lift the tonearm by hand to drop the needle into any groove, switch between 33⅓ and 45 RPM, or hit Start/Stop to hear the platter wind up and coast down.
-  - icon: 💿
+  - icon: disc-3
     title: Custom Pressings
     desc: Every album is pressed onto vinyl tinted from its cover art, singles spin as 7-inch 45s, and playlists arrive as hand-labeled white-label test pressings.
-  - icon: 📖
+  - icon: book-open
     title: Built for iPhone Duo
     desc: On iPhone Duo, browse the crate on one side and load the turntable on the other — then fold the phone closed to swing the tonearm over and drop the needle.
-  - icon: ✨
+  - icon: audio-waveform
     title: Warm Surface Audio
     desc: Real-time synthesized needle drops, vinyl crackle, and rotational rumble bring the room to life — or sweep the anti-static carbon brush across the record for a clean play.
 callout:

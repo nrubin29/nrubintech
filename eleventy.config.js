@@ -42,6 +42,13 @@ function validateApp(app) {
     }
     if (!d.featuresTitle) missing.push("featuresTitle");
     if (!d.features?.length) missing.push("features");
+    for (const [index, feature] of (d.features ?? []).entries()) {
+      if (!feature.icon) {
+        missing.push(`features[${index}].icon`);
+      } else if (!fs.existsSync(lucideIconPath(feature.icon))) {
+        missing.push(`features[${index}].icon (“${feature.icon}” isn't a Lucide icon: https://lucide.dev/icons)`);
+      }
+    }
     if (!d.callout?.title) missing.push("callout.title");
     if (!d.callout?.desc) missing.push("callout.desc");
     if (!d.privacyPolicy?.lastUpdated) missing.push("privacyPolicy.lastUpdated");
