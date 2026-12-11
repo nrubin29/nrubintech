@@ -11,7 +11,7 @@ hero:
   foldable:
     - id: lyrics
       label: Lyrics
-      icon: lyrics
+      icon: mic-vocal
       open:
         src: /assets/apps/lyricsbuddy/screenshot-open-translation.jpg
         alt: LyricsBuddy open on iPhone Duo showing synced lyrics for Lantern Season by Juniper Vale, with the current Chinese line shown with pinyin above it and an English translation below, and the now playing bar with playback controls
@@ -33,7 +33,7 @@ hero:
         caption: Folded — swipe up on the now playing bar for the song, album and artist details.
     - id: annotations
       label: Meaning
-      icon: quote
+      icon: message-square-quote
       open:
         src: /assets/apps/lyricsbuddy/screenshot-open-annotation.jpg
         alt: LyricsBuddy open on iPhone Duo showing an annotation popover explaining the meaning of the lyric line "Salt on the window, the ferry's running late"
@@ -55,7 +55,7 @@ hero:
         caption: Folded — make and share lyric cards from the cover display too.
     - id: pip
       label: PiP
-      icon: pip
+      icon: picture-in-picture-2
       open:
         src: /assets/apps/lyricsbuddy/screenshot-open-pip.jpg
         alt: LyricsBuddy open on iPhone Duo showing a floating Picture in Picture lyrics window with the line "Paint the water gold below" over the Home Screen

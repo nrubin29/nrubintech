@@ -1,6 +1,14 @@
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import markdownIt from "markdown-it";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+
+// Foldable view icons are Lucide icons, by name: https://lucide.dev/icons
+const lucideFolder = createRequire(import.meta.url).resolve("lucide-static/package.json").replace(/package\.json$/, "icons");
+
+function lucideIconPath(name) {
+  return `${lucideFolder}/${name}.svg`;
+}
 
 function validateApp(app) {
   const slug = app.fileSlug;
@@ -23,6 +31,14 @@ function validateApp(app) {
     if (!d.hero?.sub) missing.push("hero.sub");
     if (!d.hero?.screenshots?.length && !d.hero?.foldable?.length) {
       missing.push("hero.screenshots or hero.foldable");
+    }
+    for (const [index, view] of (d.hero?.foldable ?? []).entries()) {
+      if (!view.label) missing.push(`hero.foldable[${index}].label`);
+      if (!view.icon) {
+        missing.push(`hero.foldable[${index}].icon`);
+      } else if (!fs.existsSync(lucideIconPath(view.icon))) {
+        missing.push(`hero.foldable[${index}].icon (“${view.icon}” isn't a Lucide icon: https://lucide.dev/icons)`);
+      }
     }
     if (!d.featuresTitle) missing.push("featuresTitle");
     if (!d.features?.length) missing.push("features");
@@ -104,6 +120,13 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("appIcon", (slug) => `/assets/icons/${slug}.png`);
+  eleventyConfig.addFilter("lucideIcon", (name) =>
+    fs.readFileSync(lucideIconPath(name), "utf8")
+      .replace(/<!--.*?-->\s*/s, "")
+      .replace(/width="24"/, 'width="16"')
+      .replace(/height="24"/, 'height="16" aria-hidden="true"')
+      .trim()
+  );
   eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));
 
   // Custom filter to render Markdown content from front matter

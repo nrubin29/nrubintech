@@ -10,7 +10,7 @@ hero:
   foldable:
     - id: turntable
       label: Turntable
-      icon: disc
+      icon: turntable
       open:
         src: /assets/apps/duophonic/screenshot-open.jpg
         alt: Duophonic open on iPhone Duo showing the wooden record crate on the left and direct-drive turntable spinning Low Tide Hymns on teal vinyl on the right
@@ -21,7 +21,7 @@ hero:
         caption: Folded shut — closing the phone drops the needle and starts playback.
     - id: gatefold
       label: Gatefold
-      icon: book
+      icon: book-open
       open:
         src: /assets/apps/duophonic/screenshot-open-gatefold.jpg
         alt: Duophonic open on iPhone Duo showing the two-page gatefold liner notes and tracklist for Low Tide Hymns
